@@ -1,56 +1,34 @@
-# Welcome to your Expo app 👋
+# Mobile Application Development Assignment
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## 1. List Performance: ScrollView vs FlatList
 
-## Get started
+For this task, I created a list containing 1,000 items using both ScrollView and FlatList. I added buttons so I could switch between the two and see how they worked.
 
-1. Install dependencies
+When I tested them on my device, I didn't notice much difference in how they scrolled. Both of them worked quite smoothly, and I didn't experience any major lag.
 
-   ```bash
-   npm install
-   ```
+However, I found out that they don't work in exactly the same way. ScrollView loads all the items at once, while FlatList loads the items as they are needed. Because of this, FlatList is usually a better choice when working with larger lists.
 
-2. Start the app
+## 2. Flexbox Layout Challenge
 
-   ```bash
-   npx expo start
-   ```
+For this task, I tried to recreate the layout in the screenshot provided. It had a header at the top, a main section in the middle and a footer at the bottom.
 
-In the output, you'll find options to open the app in a
+I used Flexbox to arrange the different sections. I also used ScrollView for the main section so that the content could scroll while the header and footer stayed in place.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+One thing I noticed was that `flex: 1` helped the layout fit properly on the screen because it allowed the main section to use the remaining space between the header and footer.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 3. Platform-Specific Styling
 
-## Get a fresh project
+For this task, I worked on making a card have different shadow styles depending on whether the app is running on Android or iOS.
 
-When you're ready, run:
+I used `Platform.select()` to apply the different styles. For Android, I used `elevation`, while for iOS, I used `shadowColor`, `shadowOffset`, `shadowOpacity` and `shadowRadius`.
 
-```bash
-npm run reset-project
-```
+I tested it on my Android device, and the Android shadow worked. I couldn't test the iOS version because I don't have access to an iOS device or simulator, but I added the iOS styling to the code.
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## 4. Design Token System
 
-### Other setup steps
+For this task, I created a file called `theme.ts` to keep some of the common styling values in one place. I included things like colours, spacing, font sizes and border radius.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+I then updated three components — Button, Card and Badge — to use the values from the theme file instead of putting all the styling values directly inside each component.
 
-## Learn more
+I found this useful because it means I can change a common value in one place without having to go through all the components. It also makes it easier to keep the same colours and spacing throughout the app.
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
